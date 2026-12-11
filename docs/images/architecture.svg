@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#64748b"/>
+    </marker>
+    <linearGradient id="srv" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ede9fe"/>
+      <stop offset="1" stop-color="#ddd6fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="560" rx="16" fill="#ffffff"/>
+  <rect x="1" y="1" width="1198" height="558" rx="16" fill="none" stroke="#e2e8f0"/>
+
+  <!-- Column headers -->
+  <g font-size="13" font-weight="700" fill="#94a3b8" letter-spacing="2">
+    <text x="60" y="44">MCP CLIENT</text>
+    <text x="400" y="44">MCP SERVER · server.py</text>
+    <text x="880" y="44">DOMAIN · hrms/</text>
+  </g>
+
+  <!-- Client -->
+  <rect x="40" y="70" width="270" height="300" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="175" y="110" font-size="22" font-weight="800" fill="#9a3412" text-anchor="middle">Claude Desktop</text>
+  <g font-size="15" fill="#7c2d12">
+    <text x="64" y="150">• Discovers tools at startup</text>
+    <text x="64" y="178">• Plans multi-step workflows</text>
+    <text x="64" y="206">• Reads annotations to decide</text>
+    <text x="78" y="228">what needs confirmation</text>
+    <text x="64" y="256">• Attaches resources as context</text>
+    <text x="64" y="284">• Runs user-picked prompts</text>
+  </g>
+  <text x="175" y="338" font-size="13" fill="#9a3412" text-anchor="middle">also: Claude Code · Cursor · VS Code</text>
+
+  <!-- Transport -->
+  <line x1="312" y1="190" x2="378" y2="190" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="345" y="176" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">stdio</text>
+  <text x="345" y="214" font-size="11" fill="#64748b" text-anchor="middle">JSON-RPC</text>
+
+  <!-- Server -->
+  <rect x="380" y="70" width="440" height="430" rx="14" fill="url(#srv)" stroke="#7c3aed" stroke-width="2"/>
+  <text x="600" y="108" font-size="22" font-weight="800" fill="#4c1d95" text-anchor="middle">FastMCP · "hr-assist"</text>
+
+  <g font-size="14">
+    <rect x="404" y="128" width="190" height="104" rx="10" fill="#ffffff" stroke="#a78bfa"/>
+    <text x="499" y="154" font-weight="800" fill="#5b21b6" text-anchor="middle">🛠 14 Tools</text>
+    <text x="499" y="178" fill="#475569" text-anchor="middle">model-controlled actions</text>
+    <text x="499" y="200" fill="#475569" text-anchor="middle">schemas from type hints</text>
+    <text x="499" y="222" fill="#475569" text-anchor="middle">typed structured output</text>
+
+    <rect x="606" y="128" width="190" height="104" rx="10" fill="#ffffff" stroke="#a78bfa"/>
+    <text x="701" y="154" font-weight="800" fill="#5b21b6" text-anchor="middle">📚 3 Resources</text>
+    <text x="701" y="178" fill="#475569" text-anchor="middle">hrms://org-chart</text>
+    <text x="701" y="200" fill="#475569" text-anchor="middle">hrms://employees/{id}</text>
+    <text x="701" y="222" fill="#475569" text-anchor="middle">hrms://tickets/open</text>
+
+    <rect x="404" y="244" width="190" height="80" rx="10" fill="#ffffff" stroke="#a78bfa"/>
+    <text x="499" y="270" font-weight="800" fill="#5b21b6" text-anchor="middle">💬 2 Prompts</text>
+    <text x="499" y="294" fill="#475569" text-anchor="middle">onboard_new_employee</text>
+    <text x="499" y="314" fill="#475569" text-anchor="middle">offboard_employee</text>
+
+    <rect x="606" y="244" width="190" height="80" rx="10" fill="#ffffff" stroke="#a78bfa"/>
+    <text x="701" y="270" font-weight="800" fill="#5b21b6" text-anchor="middle">🏷 Annotations</text>
+    <text x="701" y="294" fill="#475569" text-anchor="middle">readOnly · destructive</text>
+    <text x="701" y="314" fill="#475569" text-anchor="middle">idempotent · openWorld</text>
+
+    <rect x="404" y="338" width="392" height="66" rx="10" fill="#fef2f2" stroke="#f87171"/>
+    <text x="600" y="364" font-weight="800" fill="#b91c1c" text-anchor="middle">🛡 Guardrails</text>
+    <text x="600" y="388" fill="#7f1d1d" text-anchor="middle">email dry-run · recipient-domain allowlist · input validation</text>
+
+    <rect x="404" y="416" width="392" height="66" rx="10" fill="#f0fdf4" stroke="#4ade80"/>
+    <text x="600" y="442" font-weight="800" fill="#15803d" text-anchor="middle">📜 Audit log → stderr</text>
+    <text x="600" y="466" fill="#14532d" text-anchor="middle">every call: tool · args (redacted) · status · latency</text>
+  </g>
+
+  <!-- Arrows to domain -->
+  <g stroke="#64748b" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="822" y1="120" x2="878" y2="104"/>
+    <line x1="822" y1="190" x2="878" y2="184"/>
+    <line x1="822" y1="250" x2="878" y2="264"/>
+    <line x1="822" y1="320" x2="878" y2="344"/>
+    <line x1="822" y1="440" x2="878" y2="452"/>
+  </g>
+
+  <!-- Domain -->
+  <g font-size="15">
+    <rect x="880" y="74" width="280" height="60" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="900" y="100" font-weight="800" fill="#1d4ed8">EmployeeManager</text>
+    <text x="900" y="122" font-size="13" fill="#475569">IDs · hierarchy · fuzzy search</text>
+
+    <rect x="880" y="154" width="280" height="60" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="900" y="180" font-weight="800" fill="#1d4ed8">LeaveManager</text>
+    <text x="900" y="202" font-size="13" fill="#475569">balance · no duplicate dates</text>
+
+    <rect x="880" y="234" width="280" height="60" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="900" y="260" font-weight="800" fill="#1d4ed8">MeetingManager</text>
+    <text x="900" y="282" font-size="13" fill="#475569">scheduling · no double-booking</text>
+
+    <rect x="880" y="314" width="280" height="60" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="900" y="340" font-weight="800" fill="#1d4ed8">TicketManager</text>
+    <text x="900" y="362" font-size="13" fill="#475569">lifecycle · validated statuses</text>
+
+    <rect x="880" y="422" width="280" height="60" rx="10" fill="#fefce8" stroke="#facc15"/>
+    <text x="900" y="448" font-weight="800" fill="#a16207">EmailSender → SMTP</text>
+    <text x="900" y="470" font-size="13" fill="#475569">the only open-world side effect</text>
+  </g>
+  <text x="1020" y="404" font-size="12" fill="#94a3b8" text-anchor="middle">Pydantic schemas validate every request</text>
+
+  <text x="600" y="536" font-size="14" fill="#64748b" text-anchor="middle">The model decides <tspan font-weight="700">what</tspan> to do · the server decides <tspan font-weight="700">whether it is allowed</tspan></text>
+</svg>

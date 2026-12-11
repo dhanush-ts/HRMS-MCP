@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="0.55" stop-color="#1e1b4b"/>
+      <stop offset="1" stop-color="#3b0764"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="360" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="18" fill="url(#grid)"/>
+  <circle cx="930" cy="180" r="210" fill="url(#glow)"/>
+
+  <!-- Title block -->
+  <text x="70" y="96" fill="#c4b5fd" font-size="17" font-weight="600" letter-spacing="4">MODEL CONTEXT PROTOCOL · AGENTIC HR</text>
+  <text x="68" y="172" fill="#ffffff" font-size="76" font-weight="800">HR-Assist</text>
+  <rect x="72" y="192" width="120" height="6" rx="3" fill="url(#accent)"/>
+  <text x="70" y="240" fill="#e2e8f0" font-size="24">Give Claude a seat on your HR team.</text>
+  <text x="70" y="274" fill="#94a3b8" font-size="18">14 tools · 3 resources · 2 prompts · guardrails · 17 tests over real stdio</text>
+
+  <!-- Hub-and-spoke graphic -->
+  <g stroke="#a78bfa" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="5 6">
+    <line x1="930" y1="180" x2="790" y2="80"/>
+    <line x1="930" y1="180" x2="1070" y2="80"/>
+    <line x1="930" y1="180" x2="770" y2="240"/>
+    <line x1="930" y1="180" x2="1090" y2="240"/>
+    <line x1="930" y1="180" x2="930" y2="310"/>
+  </g>
+  <g font-size="14" font-weight="600" fill="#e2e8f0" text-anchor="middle">
+    <rect x="730" y="58" width="120" height="40" rx="20" fill="#1e293b" stroke="#475569"/>
+    <text x="790" y="83">👤 Employees</text>
+    <rect x="1010" y="58" width="120" height="40" rx="20" fill="#1e293b" stroke="#475569"/>
+    <text x="1070" y="83">🌴 Leave</text>
+    <rect x="705" y="220" width="130" height="40" rx="20" fill="#1e293b" stroke="#475569"/>
+    <text x="770" y="245">📅 Meetings</text>
+    <rect x="1030" y="220" width="120" height="40" rx="20" fill="#1e293b" stroke="#475569"/>
+    <text x="1090" y="245">🎫 Tickets</text>
+    <rect x="870" y="290" width="120" height="40" rx="20" fill="#1e293b" stroke="#475569"/>
+    <text x="930" y="315">✉️ Email</text>
+  </g>
+  <circle cx="930" cy="180" r="62" fill="#0f172a" stroke="url(#accent)" stroke-width="4"/>
+  <text x="930" y="174" fill="#ffffff" font-size="22" font-weight="800" text-anchor="middle">MCP</text>
+  <text x="930" y="198" fill="#fbbf24" font-size="13" font-weight="600" text-anchor="middle">stdio · JSON-RPC</text>
+</svg>

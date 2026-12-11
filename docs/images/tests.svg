@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" font-family="Consolas, 'Cascadia Mono', 'SF Mono', Menlo, monospace">
+  <rect width="1200" height="520" rx="14" fill="#0b1020"/>
+  <rect width="1200" height="40" rx="14" fill="#1a2036"/>
+  <rect y="26" width="1200" height="14" fill="#1a2036"/>
+  <circle cx="26" cy="20" r="7" fill="#ff5f57"/>
+  <circle cx="48" cy="20" r="7" fill="#febc2e"/>
+  <circle cx="70" cy="20" r="7" fill="#28c840"/>
+  <text x="600" y="25" fill="#94a3b8" font-size="14" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif">uv run pytest -v</text>
+
+  <g font-size="14" fill="#cbd5e1">
+    <text x="24" y="72" fill="#64748b"># domain layer: the business rules the model cannot bypass</text>
+    <text x="24" y="96">tests/test_domain.py::test_next_employee_id_increments <tspan fill="#4ade80">PASSED</tspan></text>
+    <text x="24" y="118">tests/test_domain.py::test_unknown_manager_is_rejected <tspan fill="#4ade80">PASSED</tspan></text>
+    <text x="24" y="140">tests/test_domain.py::test_name_search_is_partial_and_typo_tolerant[tony|SARAH|Sara Jonson] <tspan fill="#4ade80">PASSED ×3</tspan></text>
+    <text x="24" y="162">tests/test_domain.py::test_direct_reports <tspan fill="#4ade80">PASSED</tspan></text>
+    <text x="24" y="184">tests/test_domain.py::test_leave_balance_is_enforced <tspan fill="#4ade80">PASSED</tspan></text>
+    <text x="24" y="206">tests/test_domain.py::test_duplicate_leave_is_rejected_and_history_is_readable <tspan fill="#4ade80">PASSED</tspan></text>
+    <text x="24" y="228">tests/test_domain.py::test_meeting_double_booking_and_cancel <tspan fill="#4ade80">PASSED</tspan></text>
+    <text x="24" y="250">tests/test_domain.py::test_ticket_lifecycle_and_status_validation <tspan fill="#4ade80">PASSED</tspan></text>
+
+    <text x="24" y="290" fill="#64748b"># protocol layer: a real server subprocess, real JSON-RPC over stdio</text>
+    <text x="24" y="314">tests/test_protocol.py::test_handshake_lists_tools_prompts_and_resources <tspan fill="#4ade80">PASSED</tspan></text>
+    <text x="24" y="336">tests/test_protocol.py::test_tool_schemas_come_from_type_hints <tspan fill="#4ade80">PASSED</tspan></text>
+    <text x="24" y="358">tests/test_protocol.py::test_onboarding_flow_end_to_end <tspan fill="#4ade80">PASSED</tspan></text>
+    <text x="24" y="380">tests/test_protocol.py::test_business_rules_surface_as_tool_errors <tspan fill="#4ade80">PASSED</tspan></text>
+    <text x="24" y="402">tests/test_protocol.py::test_email_domain_allowlist_blocks_exfiltration <tspan fill="#4ade80">PASSED</tspan></text>
+    <text x="24" y="424">tests/test_protocol.py::test_resources_and_prompts_render <tspan fill="#4ade80">PASSED</tspan></text>
+    <text x="24" y="446">tests/test_protocol.py::test_seeded_demo_data_is_reproducible <tspan fill="#4ade80">PASSED</tspan></text>
+  </g>
+  <rect x="0" y="470" width="1200" height="2" fill="#1e293b"/>
+  <text x="600" y="502" fill="#4ade80" font-size="16" font-weight="700" text-anchor="middle">═════════════════  17 passed in 12.8s  ═════════════════</text>
+</svg>
