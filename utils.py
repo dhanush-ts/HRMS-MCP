@@ -1,6 +1,6 @@
 from typing import Dict, List, Optional
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 import random
 from hrms import *
 
@@ -96,10 +96,13 @@ def seed_services(employee_manager, leave_manager, meeting_manager, ticket_manag
             meeting_date = current_date + timedelta(days=random.randint(0, 10))
             meeting_hour = random.randint(9, 16)  # 9 AM to 4 PM
 
+            meeting_dt = datetime.combine(meeting_date, time(hour=meeting_hour))
+            if any(m["date"] == meeting_dt.isoformat() for m in meeting_manager.meetings[emp_id]):
+                continue  # avoid double-booking the same slot
+
             meeting = {
-                "title": random.choice(meeting_types),
-                "date": meeting_date.strftime("%Y-%m-%d"),
-                "time": f"{meeting_hour:02d}:00",
+                "date": meeting_dt.isoformat(),
+                "topic": random.choice(meeting_types),
                 "location": random.choice(meeting_locations),
                 "attendees": []
             }
@@ -123,7 +126,7 @@ def seed_services(employee_manager, leave_manager, meeting_manager, ticket_manag
         employee = random.choice(employees_data)
 
         ticket = {
-            "ticket_id": str(ticket_manager._next_id),
+            "ticket_id": f"T{ticket_manager._next_id:04d}",
             "emp_id": employee["emp_id"],
             "item": random.choice(ticket_items),
             "reason": random.choice(ticket_reasons),
@@ -155,7 +158,7 @@ if __name__ == "__main__":
     print(f"Seeded {result['meetings']} meetings")
     print(f"Seeded {result['tickets']} tickets")
 
-    employee_manager.add_employee(EmployeeCreate(emp_id=employee_manager.get_next_emp_id(),name="John Doe", manager_id="E001"))
+    employee_manager.add_employee(EmployeeCreate(emp_id=employee_manager.get_next_emp_id(), name="John Doe", manager_id="E001"))
     print(f"Manager of E004 {employee_manager.get_manager('E004')}")
     print(f"Direct reports of E004 {employee_manager.get_direct_reports('E001')}")
 

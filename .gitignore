@@ -5,9 +5,13 @@ build/
 dist/
 wheels/
 *.egg-info
-.idea
+
+# IDE
+.idea/
+.vscode/
 
 # Virtual environments
-.venv
-uv.lock
+.venv/
+
+# Secrets
 .env

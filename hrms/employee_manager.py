@@ -43,8 +43,15 @@ class EmployeeManager:
         return f"{mgr_id}: {mgr['name']}"
 
     def search_employee_by_name(self, name_query: str, n: int = 5, cutoff: float = 0.6) -> List[str]:
-        matches = get_close_matches(name_query, [e["name"] for e in self.employees.values()], n=n, cutoff=cutoff)
-        return [eid for eid, data in self.employees.items() if data["name"] in matches]
+        query = name_query.strip().lower()
+        # 1) exact / partial (case-insensitive) matches, e.g. "tony" -> "Tony Sharma"
+        partial = [eid for eid, data in self.employees.items() if query and query in data["name"].lower()]
+        if partial:
+            return partial[:n]
+        # 2) fall back to fuzzy matching for typos, e.g. "Sara Jonson"
+        names = {data["name"].lower(): eid for eid, data in self.employees.items()}
+        matches = get_close_matches(query, list(names), n=n, cutoff=cutoff)
+        return [names[m] for m in matches]
 
     def get_employee_details(self, emp_id: str) -> Dict[str, str]:
         if emp_id not in self.employees:
@@ -59,6 +66,6 @@ class EmployeeManager:
 
 if __name__ == "__main__":
     em = EmployeeManager()
-    em.add_employee(EmployeeCreate(name="John Doe", manager_id=None))
-    em.add_employee(EmployeeCreate(name="Mama Doe", manager_id="E001"))
+    em.add_employee(EmployeeCreate(emp_id=em.get_next_emp_id(), name="John Doe", manager_id=None))
+    em.add_employee(EmployeeCreate(emp_id=em.get_next_emp_id(), name="Mama Doe", manager_id="E001"))
     print(em.get_next_emp_id())
